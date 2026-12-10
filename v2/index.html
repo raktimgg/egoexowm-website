@@ -93,7 +93,7 @@
           <div class="stat reveal"><div class="num">~1/3</div>
             <p>of the baselines' predictor parameters</p></div>
           <div class="stat reveal"><div class="num word">No retraining</div>
-            <p>when the robot's controller gains or control frequency change at test time</p></div>
+            <p>for changes in the agent at test time</p></div>
         </div>
         <div class="abstract-wrap reveal">
           <h3>Abstract</h3>
@@ -120,7 +120,7 @@
     <section class="section alt" id="method">
       <div class="wrap">
         <span class="kicker">Method</span>
-        <h2>Known dynamics stay analytical. Only the interaction is learned.</h2>
+        <h2><span class="ego">Ego</span> models the easy agent dynamics, often analytically. <span class="exo">Exo</span> learns the interaction.</h2>
         <div class="method-grid">
           <figure class="panel reveal">
             <img src="../static/images/method.png" alt="EgoExoWM architecture" />

@@ -337,3 +337,5 @@ details.full .table-wrap { margin-top: 12px; }
   .panel-labels { font-size: .55rem; }
   .bar-row { grid-template-columns: 70px 1fr 112px; font-size: .84rem; }
 }
+.section h2 .ego { color: var(--ego); }
+.section h2 .exo { color: var(--exo); }
