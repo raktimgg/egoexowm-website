@@ -4,134 +4,110 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EgoExoWM: Agent-Environment Factorization for World Models</title>
-  <meta name="description" content="EgoExoWM rolls the agent forward with its known analytical dynamics and learns only how the agent interacts with its environment. It outperforms established world models with roughly a third of their predictor parameters." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="EgoExoWM: Agent-Environment Factorization for World Models" />
-  <meta property="og:description" content="EgoExoWM rolls the agent forward with its known analytical dynamics and learns only how the agent interacts with its environment. It outperforms established world models with roughly a third of their predictor parameters." />
-  <meta property="og:url" content="https://raktimgg.github.io/egoexowm-website/" />
-  <meta property="og:image" content="https://raktimgg.github.io/egoexowm-website/static/images/og_card.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="EgoExoWM: Agent-Environment Factorization for World Models" />
-  <meta name="twitter:description" content="EgoExoWM rolls the agent forward with its known analytical dynamics and learns only how the agent interacts with its environment. It outperforms established world models with roughly a third of their predictor parameters." />
-  <meta name="twitter:image" content="https://raktimgg.github.io/egoexowm-website/static/images/og_card.png" />
-  <meta name="theme-color" content="#0c1730" />
-  <link rel="icon" type="image/svg+xml" href="../static/images/favicon.svg" />
+  <meta name="description" content="EgoExoWM: a world model that separates the agent's analytical ego model from a learned model of its interaction with the environment." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <script>document.documentElement.classList.add('js');</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../static/css/style.css" />
 </head>
 <body>
 
-  <nav class="nav" aria-label="Sections">
-    <div class="wrap">
-      <a class="brand" href="#top"><span class="wm"><span class="ego">Ego</span><span class="exo">Exo</span>WM</span></a>
-      <div class="nav-links">
-        <a href="#overview">Overview</a>
-        <a href="#method">Method</a>
-        <a href="#in-action">In action</a>
-        <a href="#results">Results</a>
-        <a href="#video">Video</a>
-        <a href="#citation">Citation</a>
-      </div>
-      <a class="btn dark" href="https://arxiv.org/abs/2612.13857" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg> arXiv</a>
-    </div>
-  </nav>
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="container wide">
+      <h1 class="title"><span class="name">EgoExoWM</span>: Agent-Environment Factorization for World Models</h1>
 
-  <!-- ================= HERO ================= -->
-  <header class="hero" id="top">
-    <div class="wrap">
-      <a class="chip" href="https://arxiv.org/abs/2612.13857" target="_blank" rel="noopener"><span class="dot"></span>arXiv:2612.13857</a>
-      <h1><span class="ego">Ego</span><span class="exo">Exo</span>WM</h1>
-      <p class="subtitle">Agent-Environment Factorization for World Models</p>
       <div class="authors">
-        <div><span>Raktim Gautam Goswami<sup>1,2,*</sup></span><span>Prashanth Krishnamurthy<sup>2</sup></span></div>
-        <div><span>Mike Rabbat<sup>1</sup></span><span>Farshad Khorrami<sup>2</sup></span><span>Yann LeCun<sup>1,3</sup></span></div>
+        <span class="author">Raktim Gautam Goswami<sup>1,2,*</sup></span>
+        <span class="author">Prashanth Krishnamurthy<sup>2</sup></span>
       </div>
-      <div class="affils">
+      <div class="authors">
+        <span class="author">Mike Rabbat<sup>1</sup></span>
+        <span class="author">Farshad Khorrami<sup>2</sup></span>
+        <span class="author">Yann LeCun<sup>1,3</sup></span>
+      </div>
+
+      <div class="affiliations">
         <span><sup>1</sup>Advanced Machine Intelligence Labs</span>
         <span><sup>2</sup>Tandon School of Engineering, New York University</span>
         <span><sup>3</sup>Courant Institute, New York University</span>
       </div>
       <div class="footnote"><sup>*</sup>Work done during an internship at AMI Labs.</div>
-      <div class="cta">
-        <a class="btn light" href="https://arxiv.org/abs/2612.13857" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg> Paper</a>
-        <a class="btn ghost" href="#video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Video</a>
-        <!-- TODO: code repository URL -->
-        <span class="btn ghost soon" title="Code coming soon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+
+      <div class="links">
+        <a class="btn" href="https://arxiv.org/abs/2612.13857" target="_blank" rel="noopener">
+          <span class="btn-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span> arXiv
+        </a>
+        <a class="btn" href="#video">
+          <span class="btn-icon">▶</span> Video
+        </a>
+        <!-- TODO: replace with the code repository URL -->
+        <a class="btn" href="#" target="_blank" rel="noopener">
+          <span class="btn-icon">
+            <svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-            </svg> Code (soon)</span>
-        <a class="btn ghost" href="#citation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> BibTeX</a>
+            </svg>
+          </span> Code (Coming Soon)
+        </a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- ================= TEASER ================= -->
-    <div class="teaser wrap">
-      <figure class="card" style="margin: 0 auto;">
-        <video src="../static/videos/teaser_anim.mp4" poster="../static/videos/teaser_anim_poster.png" autoplay muted loop playsinline preload="auto"></video>
-        <figcaption class="caption">
-          <b>Figure 1. Standard world model vs. EgoExoWM.</b> A standard world model (top) learns the agent and the
-          environment together in one fully learned predictor. EgoExoWM (bottom) leverages the natural split between
-          an agent (ego) and its environment (exo): the agent predicts its own future states with a minimal ego model,
-          and these predictions condition a learned model of the agent-environment interaction.
-        </figcaption>
-      </figure>
-    </div>
 
-    <!-- ================= OVERVIEW ================= -->
-    <section class="section tight" id="overview">
-      <div class="wrap">
-        <p class="tldr reveal"><strong>TL;DR</strong> &nbsp;EgoExoWM rolls the agent forward with its known analytical dynamics and learns only how the agent interacts with its environment.</p>
-        <div class="stats">
-          <div class="stat reveal"><div class="num"><span data-count="13" data-prefix="+">+13</span><small>pts</small></div>
-            <p>average success over the strongest baseline on OGBench <span class="sc">Cube</span> and <span class="sc">Scene</span></p></div>
-          <div class="stat reveal"><div class="num">~1/3</div>
-            <p>of the baselines' predictor parameters</p></div>
-          <div class="stat reveal"><div class="num word">No retraining</div>
-            <p>for changes in the agent at test time</p></div>
+    <!-- ============ TEASER + ABSTRACT ============ -->
+    <section class="section">
+      <div class="container">
+        <figure class="figure">
+          <video class="teaser-video" src="../static/videos/teaser_anim.mp4" poster="../static/videos/teaser_anim_poster.png" autoplay muted loop playsinline preload="auto"></video>
+          <figcaption>
+            <b>Figure 1. Standard world model vs. EgoExoWM.</b> A standard world model (top) learns the agent and
+            the environment together in one fully learned predictor. EgoExoWM (bottom) leverages the natural split
+            between an agent (ego) and its environment (exo): the agent predicts its own future states with a
+            minimal ego model, and these predictions condition a learned model of the agent-environment interaction.
+          </figcaption>
+        </figure>
+
+        <div class="highlight-row two">
+          <div class="highlight"><div class="big">+13 pts</div><div class="small">average success over the strongest baseline on OGBench <span class="sc">Cube</span> and <span class="sc">Scene</span></div></div>
+          <div class="highlight"><div class="big">~1/3</div><div class="small">of the baselines' predictor parameters</div></div>
         </div>
-        <div class="abstract-wrap reveal">
-          <h3>Abstract</h3>
-          <p class="abstract">
-            World models learn system dynamics from observation, typically by training large networks to predict
-            future states from the current state and actions. Most natural systems, however, split into an agent (ego)
-            and the environment (exo) it acts on, such as a robot arm manipulating objects on a table. The full system
-            may be high-dimensional and noisy, but the agent itself is low-dimensional and well defined, and its motion
-            follows well-known deterministic equations. As such, learning the agent's dynamics from data spends
-            capacity on a solved problem. We, therefore, propose <b>EgoExoWM</b>, a world model in which the agent
-            predicts its own future states with a minimal analytical ego model, and these predictions condition a
-            learned model that captures the agent-environment interaction. We show that this reduces the complexity of
-            the dynamics the overall model must learn, so it needs significantly fewer parameters. In fact, on the
-            OGBench <span class="sc">Cube</span> and <span class="sc">Scene</span> robotic tasks, EgoExoWM outperforms established baselines by 13
-            percentage points with roughly a third of their predictor parameters. Beyond saving compute, its ego model
-            lets EgoExoWM adapt to changes in the agent, such as controller gains and frequencies, with minimal
-            performance drop.
-          </p>
-        </div>
+
+        <h2>Abstract</h2>
+        <p class="abstract">
+          World models learn system dynamics from observation, typically by training large networks to predict
+          future states from the current state and actions. Most natural systems, however, split into an agent (ego)
+          and the environment (exo) it acts on, such as a robot arm manipulating objects on a table. The full system
+          may be high-dimensional and noisy, but the agent itself is low-dimensional and well defined, and its motion
+          follows well-known deterministic equations. As such, learning the agent's dynamics from data spends
+          capacity on a solved problem. We, therefore, propose <b>EgoExoWM</b>, a world model in which the agent
+          predicts its own future states with a minimal analytical ego model, and these predictions condition a
+          learned model that captures the agent-environment interaction. We show that this reduces the complexity of
+          the dynamics the overall model must learn, so it needs significantly fewer parameters. In fact, on the
+          OGBench <span class="sc">Cube</span> and <span class="sc">Scene</span> robotic tasks, EgoExoWM outperforms
+          established baselines by 13 percentage points with roughly a third of their predictor parameters. Beyond
+          saving compute, its ego model lets EgoExoWM adapt to changes in the agent, such as controller gains and
+          frequencies, with minimal performance drop.
+        </p>
       </div>
     </section>
 
-    <!-- ================= METHOD ================= -->
-    <section class="section alt" id="method">
-      <div class="wrap">
-        <span class="kicker">Method</span>
-        <h2><span class="ego">Ego</span> models the easy agent dynamics, often analytically. <span class="exo">Exo</span> learns the interaction.</h2>
-        <div class="method-grid">
-          <figure class="panel reveal">
+    <!-- ============ METHOD ============ -->
+    <section class="section">
+      <div class="container">
+        <h2>Method</h2>
+
+        <div class="method-row">
+          <figure class="figure">
             <img src="../static/images/method.png" alt="EgoExoWM architecture" />
-            <figcaption class="caption">
+            <figcaption>
               <b>Figure 2. EgoExoWM.</b> The analytical ego model rolls the actions forward from the measured agent
-              state <i>r<sub>k</sub></i> to intended agent states, which condition the environment interaction model
-              to predict the next environment and agent states.
+              state <i>r<sub>k</sub></i> to intended agent states, which condition the environment interaction
+              model to predict the next environment and agent states.
             </figcaption>
           </figure>
-          <figure class="code-wrap reveal" style="margin: 0;">
-            <pre class="code"><code><span class="k">def</span> <span class="fn">EgoExoWM</span>(obs, agent, actions):
+          <figure class="figure algo-fig">
+            <pre class="algo"><code><span class="k">def</span> <span class="fn">EgoExoWM</span>(obs, agent, actions):
     <span class="c">"""</span>
 <span class="c">    obs: images up to step k</span>
 <span class="c">    agent: agent states r up to step k</span>
@@ -152,8 +128,7 @@
     s = combine(<span class="o">encoder</span>(obs), agent)
     delta = <span class="o">predictor</span>(s, <span class="o">embed</span>(cond))
     <span class="k">return</span> s[-1] + delta[-1]  <span class="c"># s_{k+K}</span></code></pre>
-            <div class="legend"><span class="lg-ego">analytical (ego model)</span><span class="lg-learn">learned (interaction model)</span></div>
-            <figcaption class="caption">
+            <figcaption>
               <b>Algorithm 1.</b> Pseudo-code for one prediction step of EgoExoWM, from <i>k</i> to <i>k</i>+<i>K</i>.
               The analytical ego model's intended states condition the learned interaction model, which predicts the
               state change.
@@ -161,43 +136,45 @@
           </figure>
         </div>
 
-        <div class="pillars">
-          <div class="pillar reveal">
-            <div class="tag">Analytical ego model</div>
-            <h3>Robots</h3>
-            <p>The ego state comprises the joint angles <i>q</i> and velocities, and the gripper opening and its
-              velocity. Each action sets a joint target <i>q*</i> (directly, or by inverse kinematics for end-effector
-              actions), and every control step is integrated over substeps of the manipulator dynamics with a
-              proportional-derivative (PD) controller:</p>
-            <div class="eq">M(q)&thinsp;q&#776; + C(q, q&#775;)&thinsp;q&#775; + G(q) = &tau;<br>&tau; = K<sub>p</sub>(q* &minus; q) &minus; K<sub>v</sub>&thinsp;q&#775;</div>
-            <p>The gripper follows a second-order servo toward its target, integrated over the same substeps.</p>
+        <div class="method-block">
+          <h3>Analytical Ego Model</h3>
+          <div class="callout">
+            <b class="ego">Robots.</b> The ego state comprises the joint angles <i>q</i> and velocities, and the
+            gripper opening and its velocity. Each action sets a joint target <i>q*</i> (directly, or by inverse
+            kinematics for end-effector actions), and every control step is integrated over substeps of the
+            manipulator dynamics with a proportional-derivative (PD) controller:
+            <div class="eq">M(q)&thinsp;q&#776; + C(q, q&#775;)&thinsp;q&#775; + G(q) = &tau;, &nbsp;&nbsp;&nbsp; &tau; = K<sub>p</sub>(q* &minus; q) &minus; K<sub>v</sub>&thinsp;q&#775;</div>
+            The gripper follows a second-order servo toward its target, integrated over the same substeps.
           </div>
-          <div class="pillar reveal">
-            <div class="tag">Analytical ego model</div>
-            <h3>Cars (BEV navigation)</h3>
-            <p>The ego state is the car's 2D position, heading, and speed, and the action is an acceleration and a
-              front-wheel steering angle. The state is rolled forward with the kinematic bicycle model, holding both
-              commands fixed over each control step.</p>
+          <div class="callout">
+            <b class="ego">Cars (BEV navigation).</b> The ego state is the car's 2D position, heading, and speed,
+            and the action is an acceleration and a front-wheel steering angle. The state is rolled forward with the
+            kinematic bicycle model, holding both commands fixed over each control step.
           </div>
-          <div class="pillar learn reveal">
-            <div class="tag">Learned</div>
-            <h3>Environment interaction model</h3>
-            <p>The intended states are expressed as <b class="kw">keypoints</b>: for robots, the 3D positions of one
-              keypoint per joint, plus the base and the gripper's pinch point, from forward kinematics, together with
-              the wrist-rotation angle and the gripper opening; for the car, the corners of its bounding box, its
-              heading, and its speed. They condition a residual predictor that maps the current state, the image
-              encoding concatenated with the agent state, to the state one temporal stride ahead.</p>
+        </div>
+
+        <div class="method-block">
+          <h3>Learned Environment Interaction Model</h3>
+          <div class="callout learned">
+            The intended states are expressed as <b class="learned">keypoints</b>: for robots, the 3D positions of
+            one keypoint per joint, plus the base and the gripper's pinch point, from forward kinematics, together
+            with the wrist-rotation angle and the gripper opening; for the car, the corners of its bounding box, its
+            heading, and its speed. They condition a residual predictor that maps the current state, the image
+            encoding concatenated with the agent state, to the state one temporal stride ahead.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= IN ACTION ================= -->
-    <section class="section" id="in-action">
-      <div class="wrap">
-        <span class="kicker center">In action</span>
-        <h2 class="center">Planning with EgoExoWM</h2>
-        <p class="panel-note" style="margin-top: -18px; margin-bottom: 26px;">Selected successful episodes. Each clip shows the episode executed with EgoExoWM's plan next to the goal image it was given; success rates over all test episodes are in the results below.</p>
+    <!-- ============ PLANNING VIDEOS ============ -->
+    <section class="section">
+      <div class="container wide">
+        <h2>Planning with EgoExoWM</h2>
+        <p class="section-lead">
+          Selected successful episodes. Each clip shows the episode executed with EgoExoWM's plan next to the goal
+          image it was given; success rates over all test episodes are in the results below.
+        </p>
+
         <div class="tabs" role="tablist">
           <button class="tab active" data-tab="cube" role="tab">OGBench Cube</button>
           <button class="tab" data-tab="scene" role="tab">OGBench Scene</button>
@@ -286,18 +263,17 @@
             </figure>
           </div>
         </div>
-      
       </div>
     </section>
 
-    <!-- ================= RESULTS ================= -->
-    <section class="section alt" id="results">
-      <div class="wrap">
-        <span class="kicker">Results</span>
-        <h2>Fewer parameters, higher success.</h2>
-        <div class="rgrid">
-          <figure class="rcard reveal">
-            <div class="table-wrap"><table>
+    <!-- ============ RESULTS ============ -->
+    <section class="section">
+      <div class="container wide">
+        <h2>Results</h2>
+
+        <figure class="result-item">
+          <div class="table-wrap">
+            <table>
               <thead>
                 <tr class="group">
                   <th rowspan="2" class="left">Method</th>
@@ -318,19 +294,21 @@
                 <tr><td class="left">AD-WM</td><td>11.58M</td><td>0.35<span class="std">±0.03</span></td><td>0.64<span class="std">±0.01</span></td><td>0.62<span class="std">±0.02</span></td><td class="best">0.56<span class="std">±0.02</span></td><td>0.41<span class="std">±0.06</span></td><td>0.39<span class="std">±0.03</span></td><td>0.00<span class="std">±0.00</span></td><td>0.42<span class="std">±0.02</span></td></tr>
                 <tr class="ours sep"><td class="left">EgoExoWM (ours)</td><td>2.02M / 6.30M</td><td class="best">0.89<span class="std">±0.03</span></td><td class="best">0.65<span class="std">±0.01</span></td><td class="best">0.85<span class="std">±0.01</span></td><td>0.53<span class="std">±0.03</span></td><td class="best">0.60<span class="std">±0.05</span></td><td>0.09<span class="std">±0.05</span></td><td class="best">0.26<span class="std">±0.04</span></td><td class="best">0.55<span class="std">±0.01</span></td></tr>
               </tbody>
-            </table></div>
-            <figcaption class="caption">
-              <b>Table 1. Results on OGBench <span class="sc">Cube</span> and <span class="sc">Scene</span>.</b> Success rate on 100 test episodes per
-              task, mean ± std over 5 planning seeds. EgoExoWM uses a 2.02M predictor on <span class="sc">Cube</span> and a 6.30M
-              predictor on <span class="sc">Scene</span>. Planning on the longer pick-and-place task starts from the predicted actions
-              of a diffusion policy, which alone succeeds on <b>63%</b> of the tasks; EgoExoWM refines its actions and
-              reaches <b>85%</b>.
-            </figcaption>
-          </figure>
+            </table>
+          </div>
+          <figcaption>
+            <b>Table 1. Results on OGBench <span class="sc">Cube</span> and <span class="sc">Scene</span>.</b> Success rate on 100 test episodes per
+            task, mean ± std over 5 planning seeds. EgoExoWM uses a 2.02M predictor on <span class="sc">Cube</span> and a 6.30M
+            predictor on <span class="sc">Scene</span>. Planning on the longer pick-and-place task starts from the predicted actions of
+            a diffusion policy, which alone succeeds on <b>63%</b> of the tasks; EgoExoWM refines its actions and
+            reaches <b>85%</b>.
+          </figcaption>
+        </figure>
 
-          <div class="rgrid two">
-            <figure class="rcard reveal">
-              <div class="body"><div class="table-wrap"><table class="compact">
+        <div class="result-pair pair-b">
+          <figure class="result-item">
+            <div class="table-wrap">
+              <table class="compact">
               <thead><tr><th class="left">Method</th><th>Success</th></tr></thead>
               <tbody>
                 <tr><td class="left">DINO-WM</td><td>0.00<span class="std">±0.00</span></td></tr>
@@ -340,36 +318,26 @@
                 <tr class="sep"><td class="left">EgoExoWM (w/o agent)</td><td>0.15<span class="std">±0.04</span></td></tr>
                 <tr class="ours"><td class="left">EgoExoWM (ours)</td><td class="best">0.71<span class="std">±0.02</span></td></tr>
               </tbody>
-            </table></div></div>
-              <figcaption class="caption">
-                <b>Table 2. Planning success on HighwayEnv.</b> Success rate on 100 intersection tasks, mean ± std over
-                5 planning seeds. EgoExoWM (w/o agent) doesn't have an agent ego model and is conditioned on the raw
-                actions directly instead of the intended states.
-              </figcaption>
-            </figure>
-            <figure class="rcard reveal">
-              <div class="body"><img class="plot" src="../static/images/realworld_bars.png" alt="Real-world success rates" /></div>
-              <figcaption class="caption">
-                <b>Figure 3. Real-world planning on the Franka robot</b> shows that EgoExoWM can be applied to
-                real-world tasks like grasp and lift.
-              </figcaption>
-            </figure>
-          </div>
-
-          <figure class="rcard reveal">
-            <div class="explorer">
-              <div class="controls">
-                <p class="label">Controller gains (&times;&alpha;)</p>
-                <div class="seg" data-mode="gain"></div>
-                <p class="label">Control frequency</p>
-                <div class="seg" data-mode="freq"></div>
-                <p class="explorer-note">Pick a test-time setting. <i></i> marks each method's training-setting success.</p>
-              </div>
-              <div class="bars" aria-live="polite"></div>
+            </table>
             </div>
-            <details class="full">
-              <summary>Show the full table</summary>
-              <div class="table-wrap"><table>
+            <figcaption>
+              <b>Table 2. Planning success on HighwayEnv.</b> Success rate on 100 intersection tasks, mean ± std over
+              5 planning seeds. EgoExoWM (w/o agent) doesn't have an agent ego model and is conditioned on the raw
+              actions directly instead of the intended states.
+            </figcaption>
+          </figure>
+          <figure class="result-item">
+            <img class="plot" src="../static/images/realworld_bars.png" alt="Real-world success rates" />
+            <figcaption>
+              <b>Figure 3. Real-world planning on the Franka robot</b> shows that EgoExoWM can be applied to
+              real-world tasks like grasp and lift.
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure class="result-item">
+          <div class="table-wrap">
+            <table>
               <thead>
                 <tr class="group">
                   <th rowspan="2" class="left">Method</th>
@@ -387,40 +355,41 @@
                 <tr><td class="left">AD-WM</td><td>0.14<span class="std">±0.02</span></td><td>0.35<span class="std">±0.03</span></td><td>0.48<span class="std">±0.03</span></td><td>0.42<span class="std">±0.05</span></td><td>0.27<span class="std">±0.01</span></td><td>0.41<span class="std">±0.04</span></td><td>0.35<span class="std">±0.03</span></td><td>0.18<span class="std">±0.02</span></td></tr>
                 <tr class="ours sep"><td class="left">EgoExoWM (ours)</td><td class="best">0.85<span class="std">±0.04</span></td><td class="best">0.89<span class="std">±0.03</span></td><td class="best">0.87<span class="std">±0.02</span></td><td class="best">0.82<span class="std">±0.02</span></td><td class="best">0.86<span class="std">±0.04</span></td><td class="best">0.91<span class="std">±0.02</span></td><td class="best">0.89<span class="std">±0.03</span></td><td class="best">0.84<span class="std">±0.02</span></td></tr>
               </tbody>
-            </table></div>
-            </details>
-            <figcaption class="caption">
-              <b>Table 3. Robustness to changes to the agent</b> (OGBench <span class="sc">Cube</span> lift, 100 tasks, mean ± std over
-              5 planning seeds). At test time, the robot's controller is changed: its stiffness gains are scaled by
-              &alpha; (damping by &radic;&alpha;), or its control frequency is changed from the 20 Hz used in training.
-              EgoExoWM's analytical ego model allows this change, without retraining.
+            </table>
+          </div>
+          <figcaption>
+            <b>Table 3. Robustness to changes to the agent</b> (OGBench <span class="sc">Cube</span> lift, 100 tasks, mean ± std over
+            5 planning seeds). At test time, the robot's controller is changed: its stiffness gains are scaled by
+            &alpha; (damping by &radic;&alpha;), or its control frequency is changed from the 20 Hz used in training.
+            EgoExoWM's analytical ego model allows this change, without retraining.
+          </figcaption>
+        </figure>
+
+        <div class="result-pair pair-d">
+          <figure class="result-item">
+            <img class="plot fig4" src="../static/images/params_vs_success_cube.png" alt="Predictor size vs. success on OGBench Cube" />
+            <figcaption>
+              <b>Figure 4. Predictor size vs. performance on OGBench <span class="sc">Cube</span>.</b> Average success over the three
+              <span class="sc">Cube</span> tasks (mean ± std over 5 planning seeds) as the predictor is scaled. All models share the
+              same encoder; EgoExoWM (w/o agent) is conditioned on raw actions instead of the intended states.
+              Baselines shown for reference.
             </figcaption>
           </figure>
+          <figure class="result-item">
+            <div class="plot-duo">
+              <img class="plot" src="../static/images/ego_accuracy_ogbench.png" alt="Ego model accuracy on OGBench" />
+              <img class="plot" src="../static/images/ego_accuracy_droid.png" alt="Ego model accuracy on DROID" />
+            </div>
+            <figcaption>
+              <b>Figure 5. Ego model accuracy.</b> Median end-effector error of the ego model, rolled out open loop
+              with the recorded actions, on OGBench and DROID.
+            </figcaption>
+          </figure>
+        </div>
 
-          <div class="rgrid two">
-            <figure class="rcard reveal">
-              <div class="body"><img class="plot fig4" src="../static/images/params_vs_success_cube.png" alt="Predictor size vs. success on OGBench Cube" /></div>
-              <figcaption class="caption">
-                <b>Figure 4. Predictor size vs. performance on OGBench <span class="sc">Cube</span>.</b> Average success over the three
-                <span class="sc">Cube</span> tasks (mean ± std over 5 planning seeds) as the predictor is scaled. All models share the
-                same encoder; EgoExoWM (w/o agent) is conditioned on raw actions instead of the intended states.
-                Baselines shown for reference.
-              </figcaption>
-            </figure>
-            <figure class="rcard reveal">
-              <div class="body"><div class="duo">
-                <img src="../static/images/ego_accuracy_ogbench.png" alt="Ego model accuracy on OGBench" />
-                <img src="../static/images/ego_accuracy_droid.png" alt="Ego model accuracy on DROID" />
-              </div></div>
-              <figcaption class="caption">
-                <b>Figure 5. Ego model accuracy.</b> Median end-effector error of the ego model, rolled out open loop
-                with the recorded actions, on OGBench and DROID.
-              </figcaption>
-            </figure>
-          </div>
-
-          <figure class="rcard reveal">
-            <div class="table-wrap"><table class="compact">
+        <figure class="result-item narrow">
+          <div class="table-wrap">
+            <table class="compact">
               <thead>
                 <tr><th class="left">Method</th><th>Agent state</th><th>Ego model</th><th>Agent loss</th><th>Lift</th><th>Place</th><th>Pick and place</th><th>Avg.</th></tr>
               </thead>
@@ -430,51 +399,44 @@
                 <tr><td class="left">&nbsp;&nbsp;w/o agent</td><td class="check">✓</td><td class="cross">✗</td><td class="check">✓</td><td>0.56</td><td>0.64</td><td>0.79</td><td>0.66</td></tr>
                 <tr class="sep"><td class="left">AD-WM</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td>0.35</td><td>0.64</td><td>0.62</td><td>0.54</td></tr>
               </tbody>
-            </table></div>
-            <figcaption class="caption">
-              <b>Table 4. Components of EgoExoWM.</b> All models are trained and evaluated on OGBench <span class="sc">Cube</span>, with
-              100 episodes per task; means over 5 planning seeds. Using our ego model together with the agent states
-              and the agent loss performs best.
-            </figcaption>
-          </figure>
-        </div>
+            </table>
+          </div>
+          <figcaption>
+            <b>Table 4. Components of EgoExoWM.</b> All models are trained and evaluated on OGBench <span class="sc">Cube</span>, with
+            100 episodes per task; means over 5 planning seeds. Using our ego model together with the agent states and
+            the agent loss performs best.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ================= VIDEO ================= -->
+    <!-- ============ OVERVIEW VIDEO ============ -->
     <section class="section" id="video">
-      <div class="wrap">
-        <span class="kicker center">Video</span>
-        <h2 class="center">EgoExoWM in four minutes</h2>
-        <div class="video-frame reveal">
+      <div class="container">
+        <h2>Overview Video</h2>
+        <div class="overview-video">
           <video src="../static/videos/EgoExoWM_video.mp4" poster="../static/videos/EgoExoWM_video_poster.jpg" controls preload="metadata" playsinline></video>
         </div>
       </div>
     </section>
 
-    <!-- ================= CITATION ================= -->
-    <section class="section alt" id="citation">
-      <div class="wrap">
-        <span class="kicker center">Citation</span>
-        <h2 class="center">BibTeX</h2>
-        <div class="bib reveal">
-          <button class="copy" type="button">Copy</button>
-          <pre class="code"><code>@article{goswami2026egoexowm,
+  </main>
+
+  <section class="section citation-section">
+    <div class="container">
+      <h2>Citation</h2>
+      <pre class="bibtex"><code>@article{goswami2026egoexowm,
   author  = {Goswami, Raktim Gautam and Krishnamurthy, Prashanth and Rabbat, Mike
              and Khorrami, Farshad and LeCun, Yann},
   title   = {{EgoExoWM}: Agent-Environment Factorization for World Models},
   journal = {arXiv preprint arXiv:2612.13857},
   year    = {2026},
 }</code></pre>
-        </div>
-      </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="footer">
-    <div class="wrap"><span class="wm"><span class="ego">Ego</span><span class="exo">Exo</span>WM</span> &middot; Agent-Environment Factorization for World Models &middot; <a href="https://arxiv.org/abs/2612.13857" target="_blank" rel="noopener">arXiv:2612.13857</a></div>
-  </footer>
+  <footer class="footer"></footer>
 
-  <script src="script.js"></script>
+  <script src="../static/js/script.js"></script>
 </body>
 </html>
