@@ -57,6 +57,9 @@ img, video { max-width: 100%; height: auto; display: block; }
   max-width: 22em;
   color: var(--ink);
 }
+@media (min-width: 960px) {
+  .title { white-space: nowrap; max-width: none; font-size: clamp(1.4rem, 2.45vw, 2.2rem); }
+}
 .title .name { color: var(--accent); }
 
 .authors {
@@ -66,8 +69,9 @@ img, video { max-width: 100%; height: auto; display: block; }
   gap: 6px 22px;
   font-size: 1.08rem;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
+.authors + .affiliations { margin-top: 10px; }
 .author sup { color: var(--accent); font-weight: 700; }
 
 .affiliations {
@@ -336,9 +340,7 @@ p { margin: 0 0 16px; }
 
 /* ===================== Tables ===================== */
 .table-wrap { overflow-x: auto; margin-bottom: 14px; }
-@media (min-width: 1180px) {
-  .table-wrap.bleed { margin-left: -120px; margin-right: -120px; }
-}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -422,9 +424,63 @@ tbody tr.sep td { border-top: 2px solid var(--line); }
   background: var(--bg-soft);
 }
 
+/* ===================== Teaser video ===================== */
+.teaser-video {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 10px;
+}
+.highlight-row.two { grid-template-columns: repeat(2, 1fr); max-width: 640px; margin-left: auto; margin-right: auto; }
+
+/* ===================== Method: figure + pseudo-code ===================== */
+.method-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+.method-row .figure { margin: 0; }
+.method-row > *, .result-pair > * { min-width: 0; }
+.algo-fig .algo { margin: 0 auto; max-width: none; font-size: 0.76rem; padding: 14px 16px; }
+
+/* ===================== Results grid ===================== */
+.result-item { margin: 0 0 44px; }
+.result-item:last-child { margin-bottom: 0; }
+.result-item figcaption {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 12px auto 0;
+  text-align: center;
+  line-height: 1.5;
+  max-width: 860px;
+}
+.result-item figcaption b { color: var(--ink); }
+.result-item .table-wrap { margin-bottom: 0; }
+.result-item.narrow { max-width: 780px; margin-left: auto; margin-right: auto; }
+.result-pair { display: grid; gap: 40px; align-items: center; margin-bottom: 44px; }
+.result-pair .result-item { margin: 0; }
+.pair-b, .pair-d { grid-template-columns: 1fr 1fr; }
+/* paper plots are 238 pt (Fig. 3, 4) and 2 x 117 pt (Fig. 5) wide: show all at ~2 px/pt so their text matches */
+.result-pair .plot { max-width: 480px; margin: 0 auto; display: block; }
+.result-pair .plot.fig4 { max-width: 430px; }  /* its fonts are larger in the paper */
+.plot-duo { max-width: 480px; margin: 0 auto; }
+.plot-duo .plot { max-width: none; padding: 6px; }
+.plot {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 10px;
+}
+.plot-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
 /* ===================== Responsive ===================== */
 @media (max-width: 720px) {
-  .two-figs, .highlight-row, .real-grid { grid-template-columns: 1fr; }
+  .two-figs, .highlight-row, .highlight-row.two, .real-grid,
+  .method-row, .pair-b, .pair-d { grid-template-columns: 1fr; }
   .real-grid > div:first-child { border-right: none; border-bottom: 6px solid #fff; }
   .hero { padding: 52px 0 32px; }
   .section { padding: 40px 0; }
