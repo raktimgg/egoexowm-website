@@ -129,9 +129,11 @@ a { color: var(--exo); }
   max-width: 980px; margin: 0 auto;
 }
 .teaser video { width: 100%; border-radius: 12px; }
+.teaser .caption { max-width: none; }   /* full card width: 3 evenly spaced lines on desktop */
 .caption { font-size: .88rem; color: var(--muted); line-height: 1.55; margin: 14px auto 0; max-width: 900px;
-  text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .caption b { color: var(--ink); }
+.caption sub, .caption sup { line-height: 0; }   /* keep the caption's line spacing even */
 
 /* ---------------- sections ---------------- */
 .section { padding: 104px 0; }
@@ -173,6 +175,7 @@ a { color: var(--exo); }
   box-shadow: var(--shadow); margin: 0; display: flex; flex-direction: column; justify-content: center;
 }
 .panel img { width: 100%; }
+.panel .caption { max-width: 478px; }   /* Figure 2: evenly spaced justified lines on desktop */
 .code {
   margin: 0; background: #0d1a33; color: #d7e1f2; border-radius: var(--radius);
   padding: 22px 24px; overflow-x: auto;
@@ -335,11 +338,12 @@ details.full .table-wrap { margin-top: 12px; }
   .teaser .card { padding: 10px; border-radius: 16px; }
   .section { padding: 72px 0; }
   .abstract { text-align: left; }
+  .caption { text-align: left; }   /* justified text in a ~340 px column leaves wide gaps */
   .panel-labels { font-size: .55rem; }
   .bar-row { grid-template-columns: 70px 1fr 112px; font-size: .84rem; }
 }
 .section h2 .ego { color: var(--ego); }
 .section h2 .exo { color: var(--exo); }
-/* no single word alone on the last line: the last two words of a block are kept together */
-p, figcaption, h2, .tldr { text-wrap: pretty; }
+/* no single word alone on the last line: the last two words of a block are kept together.
+   (No text-wrap: pretty: with justified text Chromium then stretches the last line.) */
 .nobr { white-space: nowrap; }
