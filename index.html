@@ -78,7 +78,7 @@
           <b>Figure 1. Standard world model vs. EgoExoWM.</b> A standard world model (top) learns the agent and the
           environment together in one fully learned predictor. EgoExoWM (bottom) leverages the natural split between
           an agent (ego) and its environment (exo): the agent predicts its own future states with a minimal ego model,
-          and these predictions condition a learned model of the agent-environment interaction.
+          and these predictions condition a learned model of the <span class="nobr">agent-environment interaction.</span>
         </figcaption>
       </figure>
     </div>
@@ -86,14 +86,14 @@
     <!-- ================= OVERVIEW ================= -->
     <section class="section tight" id="overview">
       <div class="wrap">
-        <p class="tldr reveal"><strong>TL;DR</strong> &nbsp;EgoExoWM rolls the agent forward with its known analytical dynamics and learns only how the agent interacts with its environment.</p>
+        <p class="tldr reveal"><strong>TL;DR</strong> &nbsp;EgoExoWM rolls the agent forward with its known analytical dynamics and learns only how the agent interacts with <span class="nobr">its environment.</span></p>
         <div class="stats">
           <div class="stat reveal"><div class="num"><span data-count="13" data-prefix="+">+13</span><small>pts</small></div>
-            <p>average success over the strongest baseline on OGBench <span class="sc">Cube</span> and <span class="sc">Scene</span></p></div>
+            <p>average success over the strongest baseline on OGBench <span class="sc">Cube</span> <span class="nobr">and <span class="sc">Scene</span></span></p></div>
           <div class="stat reveal"><div class="num">~1/3</div>
-            <p>of the baselines' predictor parameters</p></div>
+            <p>of the baselines' <span class="nobr">predictor parameters</span></p></div>
           <div class="stat reveal"><div class="num word">No retraining</div>
-            <p>for changes in the agent at test time</p></div>
+            <p>for changes in the agent at <span class="nobr">test time</span></p></div>
         </div>
         <div class="abstract-wrap reveal">
           <h3>Abstract</h3>
@@ -110,7 +110,7 @@
             OGBench <span class="sc">Cube</span> and <span class="sc">Scene</span> robotic tasks, EgoExoWM outperforms established baselines by 13
             percentage points with roughly a third of their predictor parameters. Beyond saving compute, its ego model
             lets EgoExoWM adapt to changes in the agent, such as controller gains and frequencies, with minimal
-            performance drop.
+            <span class="nobr">performance drop.</span>
           </p>
         </div>
       </div>
@@ -127,7 +127,7 @@
             <figcaption class="caption">
               <b>Figure 2. EgoExoWM.</b> The analytical ego model rolls the actions forward from the measured agent
               state <i>r<sub>k</sub></i> to intended agent states, which condition the environment interaction model
-              to predict the next environment and agent states.
+              to predict the next environment and <span class="nobr">agent states.</span>
             </figcaption>
           </figure>
           <figure class="code-wrap reveal" style="margin: 0;">
@@ -156,7 +156,7 @@
             <figcaption class="caption">
               <b>Algorithm 1.</b> Pseudo-code for one prediction step of EgoExoWM, from <i>k</i> to <i>k</i>+<i>K</i>.
               The analytical ego model's intended states condition the learned interaction model, which predicts the
-              state change.
+              <span class="nobr">state change.</span>
             </figcaption>
           </figure>
         </div>
@@ -168,16 +168,16 @@
             <p>The ego state comprises the joint angles <i>q</i> and velocities, and the gripper opening and its
               velocity. Each action sets a joint target <i>q*</i> (directly, or by inverse kinematics for end-effector
               actions), and every control step is integrated over substeps of the manipulator dynamics with a
-              proportional-derivative (PD) controller:</p>
+              proportional-derivative <span class="nobr">(PD) controller:</span></p>
             <div class="eq">M(q)&thinsp;q&#776; + C(q, q&#775;)&thinsp;q&#775; + G(q) = &tau;<br>&tau; = K<sub>p</sub>(q* &minus; q) &minus; K<sub>v</sub>&thinsp;q&#775;</div>
-            <p>The gripper follows a second-order servo toward its target, integrated over the same substeps.</p>
+            <p>The gripper follows a second-order servo toward its target, integrated over the <span class="nobr">same substeps.</span></p>
           </div>
           <div class="pillar reveal">
             <div class="tag">Analytical ego model</div>
             <h3>Cars (BEV navigation)</h3>
             <p>The ego state is the car's 2D position, heading, and speed, and the action is an acceleration and a
               front-wheel steering angle. The state is rolled forward with the kinematic bicycle model, holding both
-              commands fixed over each control step.</p>
+              commands fixed over each <span class="nobr">control step.</span></p>
           </div>
           <div class="pillar learn reveal">
             <div class="tag">Learned</div>
@@ -186,7 +186,7 @@
               keypoint per joint, plus the base and the gripper's pinch point, from forward kinematics, together with
               the wrist-rotation angle and the gripper opening; for the car, the corners of its bounding box, its
               heading, and its speed. They condition a residual predictor that maps the current state, the image
-              encoding concatenated with the agent state, to the state one temporal stride ahead.</p>
+              encoding concatenated with the agent state, to the state one temporal <span class="nobr">stride ahead.</span></p>
           </div>
         </div>
       </div>
@@ -197,7 +197,7 @@
       <div class="wrap">
         <span class="kicker center">In action</span>
         <h2 class="center">Planning with EgoExoWM</h2>
-        <p class="panel-note" style="margin-top: -18px; margin-bottom: 26px;">Selected successful episodes. Each clip shows the episode executed with EgoExoWM's plan next to the goal image it was given; success rates over all test episodes are in the results below.</p>
+        <p class="panel-note" style="margin-top: -18px; margin-bottom: 26px;">Selected successful episodes. Each clip shows the episode executed with EgoExoWM's plan next to the goal image it was given; success rates over all test episodes are in the <span class="nobr">results below.</span></p>
         <div class="tabs" role="tablist">
           <button class="tab active" data-tab="cube" role="tab">OGBench Cube</button>
           <button class="tab" data-tab="scene" role="tab">OGBench Scene</button>
@@ -206,7 +206,7 @@
         </div>
 
         <div class="tab-panel active" data-panel="cube">
-          <p class="panel-note">CEM starts from a zero-mean Gaussian on lift and place, and from the actions of a goal-conditioned diffusion policy on the longer pick-and-place task.</p>
+          <p class="panel-note">CEM starts from a zero-mean Gaussian on lift and place, and from the actions of a goal-conditioned diffusion policy on the longer <span class="nobr">pick-and-place task.</span></p>
           <div class="video-grid">
             <figure class="video-card">
               <div class="card-title">Lift</div>
@@ -252,7 +252,7 @@
         </div>
 
         <div class="tab-panel" data-panel="highway">
-          <p class="panel-note">The car (green) must reach the target shown in the goal image while staying on the road and avoiding the static obstacles (yellow).</p>
+          <p class="panel-note">The car (green) must reach the target shown in the goal image while staying on the road and avoiding the static <span class="nobr">obstacles (yellow).</span></p>
           <div class="video-grid">
             <figure class="video-card">
               <div class="panel-labels labels-3pairs"><span class="ours">EgoExoWM</span><span></span><span>Goal</span><span></span><span class="ours">EgoExoWM</span><span></span><span>Goal</span><span></span><span class="ours">EgoExoWM</span><span></span><span>Goal</span></div>
@@ -266,7 +266,7 @@
         </div>
 
         <div class="tab-panel" data-panel="real">
-          <p class="panel-note">Franka Panda; the exterior camera is shown with the wrist camera inset, and both views are used in the observation and the goal. For object lift, planning starts from a scripted motion that moves down and then slightly up, independent of the object's position.</p>
+          <p class="panel-note">Franka Panda; the exterior camera is shown with the wrist camera inset, and both views are used in the observation and the goal. For object lift, planning starts from a scripted motion that moves down and then slightly up, independent of the <span class="nobr">object's position.</span></p>
           <div class="video-grid" style="max-width: 980px; margin: 0 auto;">
             <figure class="video-card">
               <div class="card-title">Object grasp</div>
@@ -324,7 +324,7 @@
               task, mean ± std over 5 planning seeds. EgoExoWM uses a 2.02M predictor on <span class="sc">Cube</span> and a 6.30M
               predictor on <span class="sc">Scene</span>. Planning on the longer pick-and-place task starts from the predicted actions
               of a diffusion policy, which alone succeeds on <b>63%</b> of the tasks; EgoExoWM refines its actions and
-              reaches <b>85%</b>.
+              <span class="nobr">reaches <b>85%</b>.</span>
             </figcaption>
           </figure>
 
@@ -344,14 +344,14 @@
               <figcaption class="caption">
                 <b>Table 2. Planning success on HighwayEnv.</b> Success rate on 100 intersection tasks, mean ± std over
                 5 planning seeds. EgoExoWM (w/o agent) doesn't have an agent ego model and is conditioned on the raw
-                actions directly instead of the intended states.
+                actions directly instead of the <span class="nobr">intended states.</span>
               </figcaption>
             </figure>
             <figure class="rcard reveal">
               <div class="body"><img class="plot" src="static/images/realworld_bars.png" alt="Real-world success rates" /></div>
               <figcaption class="caption">
                 <b>Figure 3. Real-world planning on the Franka robot</b> shows that EgoExoWM can be applied to
-                real-world tasks like grasp and lift.
+                real-world tasks like grasp <span class="nobr">and lift.</span>
               </figcaption>
             </figure>
           </div>
@@ -393,7 +393,7 @@
               <b>Table 3. Robustness to changes to the agent</b> (OGBench <span class="sc">Cube</span> lift, 100 tasks, mean ± std over
               5 planning seeds). At test time, the robot's controller is changed: its stiffness gains are scaled by
               &alpha; (damping by &radic;&alpha;), or its control frequency is changed from the 20 Hz used in training.
-              EgoExoWM's analytical ego model allows this change, without retraining.
+              EgoExoWM's analytical ego model allows this change, <span class="nobr">without retraining.</span>
             </figcaption>
           </figure>
 
@@ -404,7 +404,7 @@
                 <b>Figure 4. Predictor size vs. performance on OGBench <span class="sc">Cube</span>.</b> Average success over the three
                 <span class="sc">Cube</span> tasks (mean ± std over 5 planning seeds) as the predictor is scaled. All models share the
                 same encoder; EgoExoWM (w/o agent) is conditioned on raw actions instead of the intended states.
-                Baselines shown for reference.
+                Baselines shown <span class="nobr">for reference.</span>
               </figcaption>
             </figure>
             <figure class="rcard reveal">
@@ -414,7 +414,7 @@
               </div></div>
               <figcaption class="caption">
                 <b>Figure 5. Ego model accuracy.</b> Median end-effector error of the ego model, rolled out open loop
-                with the recorded actions, on OGBench and DROID.
+                with the recorded actions, on OGBench <span class="nobr">and DROID.</span>
               </figcaption>
             </figure>
           </div>
@@ -434,7 +434,7 @@
             <figcaption class="caption">
               <b>Table 4. Components of EgoExoWM.</b> All models are trained and evaluated on OGBench <span class="sc">Cube</span>, with
               100 episodes per task; means over 5 planning seeds. Using our ego model together with the agent states
-              and the agent loss performs best.
+              and the agent loss <span class="nobr">performs best.</span>
             </figcaption>
           </figure>
         </div>
