@@ -328,8 +328,11 @@
             </figure>
           </div>
 
-          <figure class="rcard reveal">
-            <div class="table-wrap"><table>
+          <figure class="rcard side reveal">
+            <div class="body"><img class="plot robust" src="static/images/robustness.png" alt="Lift success as the controller gains and the control frequency change" /></div>
+            <details class="full">
+              <summary>Show the full table</summary>
+              <div class="table-wrap"><table>
               <thead>
                 <tr class="group">
                   <th rowspan="2" class="left">Method</th>
@@ -348,9 +351,10 @@
                 <tr class="ours sep"><td class="left">EgoExoWM (ours)</td><td class="best">0.85<span class="std">±0.04</span></td><td class="best">0.89<span class="std">±0.03</span></td><td class="best">0.87<span class="std">±0.02</span></td><td class="best">0.82<span class="std">±0.02</span></td><td class="best">0.86<span class="std">±0.04</span></td><td class="best">0.91<span class="std">±0.02</span></td><td class="best">0.89<span class="std">±0.03</span></td><td class="best">0.84<span class="std">±0.02</span></td></tr>
               </tbody>
             </table></div>
+            </details>
             <figcaption class="caption">
-              <b>Table 3. Robustness to changes to the agent</b> (OGBench <span class="sc">Cube</span> lift, 100 tasks, mean ± std over
-              5 planning seeds). At test time, the robot's controller is changed: its stiffness gains are scaled by
+              <b>Figure 4. Robustness to changes to the agent</b> (OGBench <span class="sc">Cube</span> lift, 100 tasks, mean over
+              5 planning seeds; the full table gives the std). At test time, the robot's controller is changed: its stiffness gains are scaled by
               &alpha; (damping by &radic;&alpha;), or its control frequency is changed from the 20 Hz used in training.
               EgoExoWM's analytical ego model allows this change, <span class="nobr">without retraining.</span>
             </figcaption>
@@ -360,7 +364,7 @@
             <figure class="rcard reveal">
               <div class="body"><img class="plot fig4" src="static/images/params_vs_success_cube.png" alt="Predictor size vs. success on OGBench Cube" /></div>
               <figcaption class="caption">
-                <b>Figure 4. Predictor size vs. performance on OGBench <span class="sc">Cube</span>.</b> Average success over the three
+                <b>Figure 5. Predictor size vs. performance on OGBench <span class="sc">Cube</span>.</b> Average success over the three
                 <span class="sc">Cube</span> tasks (mean ± std over 5 planning seeds) as the predictor is scaled. All models share the
                 same encoder; EgoExoWM (w/o agent) is conditioned on raw actions instead of the intended states.
                 Baselines shown <span class="nobr">for reference.</span>
@@ -372,7 +376,7 @@
                 <img src="static/images/ego_accuracy_droid.png" alt="Ego model accuracy on DROID" />
               </div></div>
               <figcaption class="caption">
-                <b>Figure 5. Ego model accuracy.</b> Median end-effector error of the ego model, rolled out open loop
+                <b>Figure 6. Ego model accuracy.</b> Median end-effector error of the ego model, rolled out open loop
                 with the recorded actions, on OGBench <span class="nobr">and DROID.</span>
               </figcaption>
             </figure>
@@ -402,7 +406,7 @@
             </table></div>
             </details>
             <figcaption class="caption">
-              <b>Table 4. Components of EgoExoWM.</b> All models are trained and evaluated on OGBench <span class="sc">Cube</span>, with
+              <b>Table 3. Components of EgoExoWM.</b> All models are trained and evaluated on OGBench <span class="sc">Cube</span>, with
               100 episodes per task; means over 5 planning seeds. Using our ego model together with the agent states
               and the agent loss <span class="nobr">performs best.</span>
             </figcaption>

@@ -237,6 +237,11 @@ a { color: var(--exo); }
 .rcard .caption { margin: 16px 0 0; max-width: none; }
 .rcard .plot { max-width: 470px; width: 100%; margin: 0 auto; }
 .rcard .plot.fig4 { max-width: 420px; }
+.rcard .plot.robust { max-width: 456px; }   /* text at the size of the other plots */
+.rcard.side { display: grid; grid-template-columns: 480px 1fr; grid-template-areas: "fig cap" "full full"; column-gap: 32px; align-items: center; }
+.rcard.side > .body { grid-area: fig; }
+.rcard.side > .caption { grid-area: cap; margin: 0; }
+.rcard.side > details.full { grid-area: full; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 470px; margin: 0 auto; width: 100%; }
 
 .table-wrap { overflow-x: auto; }
@@ -315,6 +320,8 @@ details.full .table-wrap { margin-top: 12px; }
   .nav-links { display: none; }
   .nav .btn { margin-left: auto; }
   .method-grid, .rgrid.two, .stats, .explorer { grid-template-columns: 1fr; }
+  .rcard.side { grid-template-columns: 1fr; grid-template-areas: "fig" "full" "cap"; }
+  .rcard.side > .caption { margin-top: 16px; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 18px; }
