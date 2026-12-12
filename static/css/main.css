@@ -196,22 +196,6 @@ a { color: var(--exo); }
 .legend .lg-ego::before { background: var(--ego-l); }
 .legend .lg-learn::before { background: var(--learn-l); }
 
-.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
-.pillar {
-  position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 26px 22px 22px; box-shadow: var(--shadow); font-size: .95rem; color: var(--ink-2); overflow: hidden;
-}
-.pillar::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--ego); }
-.pillar.learn::before { background: var(--learn); }
-.pillar .tag { font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--ego); }
-.pillar.learn .tag { color: var(--learn); }
-.pillar h3 { margin: 4px 0 10px; font-size: 1.2rem; letter-spacing: -.02em; color: var(--ink); }
-.pillar p { margin: 0; }
-.pillar .eq {
-  margin: 12px 0; padding: 10px 12px; border-radius: 10px; background: #f1f8f4;
-  font-family: 'Times New Roman', Times, serif; font-size: 1.05rem; color: #000; text-align: center; line-height: 1.6;
-}
-.pillar b.kw { color: var(--learn); }
 
 /* ---------------- in action (clips) ---------------- */
 .tabs {
@@ -329,7 +313,7 @@ details.full .table-wrap { margin-top: 12px; }
 @media (max-width: 980px) {
   .nav-links { display: none; }
   .nav .btn { margin-left: auto; }
-  .method-grid, .pillars, .rgrid.two, .stats, .explorer { grid-template-columns: 1fr; }
+  .method-grid, .rgrid.two, .stats, .explorer { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 18px; }

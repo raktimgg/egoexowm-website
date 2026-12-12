@@ -160,35 +160,6 @@
             </figcaption>
           </figure>
         </div>
-
-        <div class="pillars">
-          <div class="pillar reveal">
-            <div class="tag">Analytical ego model</div>
-            <h3>Robots</h3>
-            <p>The ego state comprises the joint angles <i>q</i> and velocities, and the gripper opening and its
-              velocity. Each action sets a joint target <i>q*</i> (directly, or by inverse kinematics for end-effector
-              actions), and every control step is integrated over substeps of the manipulator dynamics with a
-              proportional-derivative <span class="nobr">(PD) controller:</span></p>
-            <div class="eq">M(q)&thinsp;q&#776; + C(q, q&#775;)&thinsp;q&#775; + G(q) = &tau;<br>&tau; = K<sub>p</sub>(q* &minus; q) &minus; K<sub>v</sub>&thinsp;q&#775;</div>
-            <p>The gripper follows a second-order servo toward its target, integrated over the <span class="nobr">same substeps.</span></p>
-          </div>
-          <div class="pillar reveal">
-            <div class="tag">Analytical ego model</div>
-            <h3>Cars (BEV navigation)</h3>
-            <p>The ego state is the car's 2D position, heading, and speed, and the action is an acceleration and a
-              front-wheel steering angle. The state is rolled forward with the kinematic bicycle model, holding both
-              commands fixed over each <span class="nobr">control step.</span></p>
-          </div>
-          <div class="pillar learn reveal">
-            <div class="tag">Learned</div>
-            <h3>Environment interaction model</h3>
-            <p>The intended states are expressed as <b class="kw">keypoints</b>: for robots, the 3D positions of one
-              keypoint per joint, plus the base and the gripper's pinch point, from forward kinematics, together with
-              the wrist-rotation angle and the gripper opening; for the car, the corners of its bounding box, its
-              heading, and its speed. They condition a residual predictor that maps the current state, the image
-              encoding concatenated with the agent state, to the state one temporal <span class="nobr">stride ahead.</span></p>
-          </div>
-        </div>
       </div>
     </section>
 
