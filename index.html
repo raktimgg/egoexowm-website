@@ -329,19 +329,7 @@
           </div>
 
           <figure class="rcard reveal">
-            <div class="explorer">
-              <div class="controls">
-                <p class="label">Controller gains (&times;&alpha;)</p>
-                <div class="seg" data-mode="gain"></div>
-                <p class="label">Control frequency</p>
-                <div class="seg" data-mode="freq"></div>
-                <p class="explorer-note">Pick a test-time setting. <i></i> marks each method's training-setting success.</p>
-              </div>
-              <div class="bars" aria-live="polite"></div>
-            </div>
-            <details class="full">
-              <summary>Show the full table</summary>
-              <div class="table-wrap"><table>
+            <div class="table-wrap"><table>
               <thead>
                 <tr class="group">
                   <th rowspan="2" class="left">Method</th>
@@ -360,7 +348,6 @@
                 <tr class="ours sep"><td class="left">EgoExoWM (ours)</td><td class="best">0.85<span class="std">±0.04</span></td><td class="best">0.89<span class="std">±0.03</span></td><td class="best">0.87<span class="std">±0.02</span></td><td class="best">0.82<span class="std">±0.02</span></td><td class="best">0.86<span class="std">±0.04</span></td><td class="best">0.91<span class="std">±0.02</span></td><td class="best">0.89<span class="std">±0.03</span></td><td class="best">0.84<span class="std">±0.02</span></td></tr>
               </tbody>
             </table></div>
-            </details>
             <figcaption class="caption">
               <b>Table 3. Robustness to changes to the agent</b> (OGBench <span class="sc">Cube</span> lift, 100 tasks, mean ± std over
               5 planning seeds). At test time, the robot's controller is changed: its stiffness gains are scaled by
@@ -392,7 +379,17 @@
           </div>
 
           <figure class="rcard reveal">
-            <div class="table-wrap"><table class="compact">
+            <div class="explorer abl">
+              <div class="controls">
+                <p class="label">Task</p>
+                <div class="seg"></div>
+                <p class="explorer-note"><i></i> marks the full EgoExoWM. Each variant lists which components it keeps.</p>
+              </div>
+              <div class="bars" aria-live="polite"></div>
+            </div>
+            <details class="full">
+              <summary>Show the full table</summary>
+              <div class="table-wrap"><table class="compact">
               <thead>
                 <tr><th class="left">Method</th><th>Agent state</th><th>Ego model</th><th>Agent loss</th><th>Lift</th><th>Place</th><th>Pick and place</th><th>Avg.</th></tr>
               </thead>
@@ -403,6 +400,7 @@
                 <tr class="sep"><td class="left">AD-WM</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td>0.35</td><td>0.64</td><td>0.62</td><td>0.54</td></tr>
               </tbody>
             </table></div>
+            </details>
             <figcaption class="caption">
               <b>Table 4. Components of EgoExoWM.</b> All models are trained and evaluated on OGBench <span class="sc">Cube</span>, with
               100 episodes per task; means over 5 planning seeds. Using our ego model together with the agent states

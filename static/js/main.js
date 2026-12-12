@@ -65,55 +65,48 @@ var cio = new IntersectionObserver(function (entries) {
 }, { threshold: 0.6 });
 document.querySelectorAll('[data-count]').forEach(function (el) { cio.observe(el); });
 
-// ---------- robustness explorer (Table 3: OGBench Cube lift, mean, std over 5 planning seeds) ----------
-var ROB = {
-  gain: { title: 'Controller gains', labels: ['0.5×', '1×', '2×', '4×'], train: 1,
-    m: { 'LeWM': [[.02, .01], [.02, .02], [.02, .01], [.02, .01]],
-         'INTACT': [[.01, .01], [.03, .01], [.06, .03], [.07, .01]],
-         'AD-WM': [[.14, .02], [.35, .03], [.48, .03], [.42, .05]],
-         'EgoExoWM': [[.85, .04], [.89, .03], [.87, .02], [.82, .02]] } },
-  freq: { title: 'Control frequency', labels: ['10 Hz', '15 Hz', '20 Hz', '25 Hz'], train: 2,
-    m: { 'LeWM': [[.03, .01], [.02, .01], [.02, .02], [.01, .01]],
-         'INTACT': [[.08, .02], [.06, .02], [.03, .01], [.01, .01]],
-         'AD-WM': [[.27, .01], [.41, .04], [.35, .03], [.18, .02]],
-         'EgoExoWM': [[.86, .04], [.91, .02], [.89, .03], [.84, .02]] } }
+// ---------- components explorer (Table 4: OGBench Cube, means over 5 planning seeds) ----------
+var ABL = {
+  tasks: ['Lift', 'Place', 'Pick and place', 'Average'],
+  comps: ['Agent state', 'Ego model', 'Agent loss'],
+  rows: [
+    { name: 'EgoExoWM',       ours: true, has: [1, 1, 1], v: [.89, .65, .85, .80] },
+    { name: 'w/o agent loss',             has: [1, 1, 0], v: [.00, .22, .00, .08] },
+    { name: 'w/o agent',                  has: [1, 0, 1], v: [.56, .64, .79, .66] },
+    { name: 'AD-WM',                      has: [0, 0, 0], v: [.35, .64, .62, .54] }
+  ]
 };
-var exp = document.querySelector('.explorer');
+var exp = document.querySelector('.explorer.abl');
 if (exp) {
-  var state = { mode: 'gain', idx: 0 };
-  var bars = exp.querySelector('.bars');
-  Object.keys(ROB.gain.m).forEach(function (name) {
+  var cur = 3, bars = exp.querySelector('.bars'), seg = exp.querySelector('.seg');
+  ABL.rows.forEach(function (r) {
     var row = document.createElement('div');
-    row.className = 'bar-row' + (name === 'EgoExoWM' ? ' ours' : '');
-    row.innerHTML = '<div class="name">' + name + '</div><div class="track"><div class="fill"></div><div class="train-mark" title="training setting"></div></div><div class="val"></div>';
-    row.dataset.name = name;
+    row.className = 'bar-row' + (r.ours ? ' ours' : '');
+    var chips = ABL.comps.map(function (c, i) {
+      return '<span class="comp ' + (r.has[i] ? 'yes' : 'no') + '">' + (r.has[i] ? '✓' : '✗') + ' ' + c + '</span>';
+    }).join('');
+    row.innerHTML = '<div class="name">' + r.name + '<div class="comps">' + chips + '</div></div>' +
+      '<div class="track"><div class="fill"></div>' + (r.ours ? '' : '<div class="train-mark" title="full EgoExoWM"></div>') + '</div><div class="val"></div>';
     bars.appendChild(row);
   });
-  function renderButtons() {
-    ['gain', 'freq'].forEach(function (mode) {
-      var box = exp.querySelector('.seg[data-mode="' + mode + '"]');
-      box.innerHTML = '';
-      ROB[mode].labels.forEach(function (lab, i) {
-        var b = document.createElement('button');
-        b.innerHTML = lab + (i === ROB[mode].train ? ' <span class="tr">(train)</span>' : '');
-        if (state.mode === mode && state.idx === i) { b.className = 'on'; }
-        b.addEventListener('click', function () { state.mode = mode; state.idx = i; renderButtons(); renderBars(); });
-        box.appendChild(b);
-      });
+  function render() {
+    seg.innerHTML = '';
+    ABL.tasks.forEach(function (t, i) {
+      var b = document.createElement('button'); b.textContent = t; if (i === cur) { b.className = 'on'; }
+      b.addEventListener('click', function () { cur = i; render(); });
+      seg.appendChild(b);
+    });
+    var full = ABL.rows[0].v[cur];
+    bars.querySelectorAll('.bar-row').forEach(function (row, k) {
+      var v = ABL.rows[k].v[cur], mark = row.querySelector('.train-mark');
+      row.querySelector('.fill').style.width = (v * 100) + '%';
+      if (mark) { mark.style.left = 'calc(' + (full * 100) + '% - 1px)'; }
+      var dl = Math.round((v - full) * 100), txt = '';
+      if (k > 0) { txt = '<span class="delta' + (dl < 0 ? ' down' : '') + '">' + (dl > 0 ? '+' : (dl < 0 ? '−' : '±')) + Math.abs(dl) + ' pts vs. EgoExoWM</span>'; }
+      row.querySelector('.val').innerHTML = v.toFixed(2) + txt;
     });
   }
-  function renderBars() {
-    var d = ROB[state.mode];
-    bars.querySelectorAll('.bar-row').forEach(function (row) {
-      var v = d.m[row.dataset.name][state.idx], tr = d.m[row.dataset.name][d.train][0];
-      row.querySelector('.fill').style.width = (v[0] * 100) + '%';
-      row.querySelector('.train-mark').style.left = 'calc(' + (tr * 100) + '% - 1px)';
-      var dl = Math.round((v[0] - tr) * 100), txt = '';
-      if (state.idx !== d.train) { txt = '<span class="delta' + (dl < 0 ? ' down' : '') + '">' + (dl > 0 ? '+' : (dl < 0 ? '−' : '±')) + Math.abs(dl) + ' pts vs. train</span>'; }
-      row.querySelector('.val').innerHTML = v[0].toFixed(2) + '<span class="std"> ±' + v[1].toFixed(2) + '</span>' + txt;
-    });
-  }
-  renderButtons(); renderBars();
+  render();
 }
 
 // ---------- copy BibTeX ----------
