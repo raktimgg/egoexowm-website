@@ -70,39 +70,49 @@ var ABL = {
   tasks: ['Lift', 'Place', 'Pick and place', 'Average'],
   comps: ['Agent state', 'Ego model', 'Agent loss'],
   rows: [
-    { name: 'EgoExoWM',       ours: true, has: [1, 1, 1], v: [.89, .65, .85, .80] },
-    { name: 'w/o agent loss',             has: [1, 1, 0], v: [.00, .22, .00, .08] },
-    { name: 'w/o agent',                  has: [1, 0, 1], v: [.56, .64, .79, .66] },
-    { name: 'AD-WM',                      has: [0, 0, 0], v: [.35, .64, .62, .54] }
+    { name: 'EgoExoWM',       has: [1, 1, 1], v: [.89, .65, .85, .80] },
+    { name: 'w/o agent loss', has: [1, 1, 0], v: [.00, .22, .00, .08] },
+    { name: 'w/o agent',      has: [1, 0, 1], v: [.56, .64, .79, .66] },
+    { name: 'AD-WM',          has: [0, 0, 0], v: [.35, .64, .62, .54] }
   ]
 };
 var exp = document.querySelector('.explorer.abl');
 if (exp) {
-  var cur = 3, bars = exp.querySelector('.bars'), seg = exp.querySelector('.seg');
-  ABL.rows.forEach(function (r) {
-    var row = document.createElement('div');
-    row.className = 'bar-row' + (r.ours ? ' ours' : '');
-    var chips = ABL.comps.map(function (c, i) {
-      return '<span class="comp ' + (r.has[i] ? 'yes' : 'no') + '">' + (r.has[i] ? '✓' : '✗') + ' ' + c + '</span>';
-    }).join('');
-    row.innerHTML = '<div class="name">' + r.name + '<div class="comps">' + chips + '</div></div>' +
-      '<div class="track"><div class="fill"></div>' + (r.ours ? '' : '<div class="train-mark" title="full EgoExoWM"></div>') + '</div><div class="val"></div>';
+  var on = [1, 1, 1], full = ABL.rows[0];
+  var tog = exp.querySelector('.toggles'), bars = exp.querySelector('.bars'), cfg = exp.querySelector('.config');
+  ABL.tasks.forEach(function (t) {
+    var row = document.createElement('div'); row.className = 'bar-row';
+    row.innerHTML = '<div class="name">' + t + '</div><div class="track"><div class="fill"></div><div class="train-mark" title="full EgoExoWM"></div></div><div class="val"></div>';
     bars.appendChild(row);
   });
   function render() {
-    seg.innerHTML = '';
-    ABL.tasks.forEach(function (t, i) {
-      var b = document.createElement('button'); b.textContent = t; if (i === cur) { b.className = 'on'; }
-      b.addEventListener('click', function () { cur = i; render(); });
-      seg.appendChild(b);
+    tog.innerHTML = '';
+    ABL.comps.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'comp-toggle ' + (on[i] ? 'yes' : 'no');
+      b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', on[i] ? 'true' : 'false');
+      b.innerHTML = '<span class="mark">' + (on[i] ? '✓' : '✗') + '</span>' + c;
+      b.addEventListener('click', function () {
+        on[i] = on[i] ? 0 : 1;
+        if (i === 0 && !on[0]) { on = [0, 0, 0]; }   // ego model and agent loss need the agent state
+        if (i > 0 && on[i]) { on[0] = 1; }
+        render();
+      });
+      tog.appendChild(b);
     });
-    var full = ABL.rows[0].v[cur];
+    var r = null;
+    ABL.rows.forEach(function (x) { if (x.has.join() === on.join()) { r = x; } });
+    cfg.innerHTML = r ? (r === full ? '<b class="ours-name">EgoExoWM</b> (full model)' : '<b>' + r.name + '</b>')
+                      : 'This combination was not evaluated in the paper.';
+    exp.classList.toggle('is-full', r === full);
+    exp.classList.toggle('is-missing', !r);
     bars.querySelectorAll('.bar-row').forEach(function (row, k) {
-      var v = ABL.rows[k].v[cur], mark = row.querySelector('.train-mark');
+      var f = full.v[k], v = r ? r.v[k] : 0;
       row.querySelector('.fill').style.width = (v * 100) + '%';
-      if (mark) { mark.style.left = 'calc(' + (full * 100) + '% - 1px)'; }
-      var dl = Math.round((v - full) * 100), txt = '';
-      if (k > 0) { txt = '<span class="delta' + (dl < 0 ? ' down' : '') + '">' + (dl > 0 ? '+' : (dl < 0 ? '−' : '±')) + Math.abs(dl) + ' pts vs. EgoExoWM</span>'; }
+      row.querySelector('.train-mark').style.left = 'calc(' + (f * 100) + '% - 1px)';
+      if (!r) { row.querySelector('.val').innerHTML = '–'; return; }
+      var dl = Math.round((v - f) * 100), txt = '';
+      if (r !== full) { txt = '<span class="delta' + (dl < 0 ? ' down' : '') + '">' + (dl > 0 ? '+' : (dl < 0 ? '−' : '±')) + Math.abs(dl) + ' pts vs. EgoExoWM</span>'; }
       row.querySelector('.val').innerHTML = v.toFixed(2) + txt;
     });
   }
