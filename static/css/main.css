@@ -116,8 +116,8 @@ a { color: var(--exo); }
 .authors { display: flex; flex-direction: column; gap: 4px; font-size: 1.04rem; font-weight: 600; }
 .authors div { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 22px; }
 .authors sup, .affils sup { color: var(--exo-l); font-weight: 700; }
-.affils { margin-top: 12px; display: flex; justify-content: center; flex-wrap: wrap; gap: 2px 20px; color: #fff; font-size: .92rem; }
-.footnote { margin-top: 6px; color: #fff; font-size: .82rem; }
+.affils { margin-top: 12px; display: flex; justify-content: center; flex-wrap: wrap; gap: 2px 20px; color: #fff; font-size: 1rem; }
+.footnote { margin-top: 6px; color: #fff; font-size: .9rem; }
 .cta { margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 
 /* ---------------- teaser card ---------------- */
