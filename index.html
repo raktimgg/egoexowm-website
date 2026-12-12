@@ -167,8 +167,8 @@
     <section class="section" id="in-action">
       <div class="wrap">
         <span class="kicker center">In action</span>
-        <h2 class="center">Planning with EgoExoWM</h2>
-        <p class="panel-note" style="margin-top: -18px; margin-bottom: 26px;">Selected successful episodes. Each clip shows the episode executed with EgoExoWM's plan next to the goal image it was given; success rates over all test episodes are in the <span class="nobr">results below.</span></p>
+        <h2 class="center">EgoExoWM executions</h2>
+        <p class="panel-note" style="margin-top: -18px; margin-bottom: 26px;">Selected successful episodes. Each clip shows an episode executed with EgoExoWM next to the goal image it was given; success rates over all test episodes are in the <span class="nobr">results below.</span></p>
         <div class="tabs" role="tablist">
           <button class="tab active" data-tab="cube" role="tab">OGBench Cube</button>
           <button class="tab" data-tab="scene" role="tab">OGBench Scene</button>
@@ -177,7 +177,7 @@
         </div>
 
         <div class="tab-panel active" data-panel="cube">
-          <p class="panel-note">CEM starts from a zero-mean Gaussian on lift and place, and from the actions of a goal-conditioned diffusion policy on the longer <span class="nobr">pick-and-place task.</span></p>
+          <p class="panel-note">EgoExoWM starts from random actions on lift and place, and from the actions of a goal-conditioned diffusion policy on the longer <span class="nobr">pick-and-place task.</span></p>
           <div class="video-grid">
             <figure class="video-card">
               <div class="card-title">Lift</div>
@@ -237,7 +237,7 @@
         </div>
 
         <div class="tab-panel" data-panel="real">
-          <p class="panel-note">Franka Panda; the exterior camera is shown with the wrist camera inset, and both views are used in the observation and the goal. For object lift, planning starts from a scripted motion that moves down and then slightly up, independent of the <span class="nobr">object's position.</span></p>
+          <p class="panel-note">Franka Panda; the exterior camera is shown with the wrist camera inset, and both views are used in the observation and the goal. For object lift, EgoExoWM starts from a scripted motion that moves down and then slightly up, independent of the <span class="nobr">object's position.</span></p>
           <div class="video-grid" style="max-width: 980px; margin: 0 auto;">
             <figure class="video-card">
               <div class="card-title">Object grasp</div>
