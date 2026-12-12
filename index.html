@@ -177,7 +177,7 @@
         </div>
 
         <div class="tab-panel active" data-panel="cube">
-          <p class="panel-note">EgoExoWM starts from random actions on lift and place, and from the actions of a goal-conditioned diffusion policy on the longer <span class="nobr">pick-and-place task.</span></p>
+          <p class="panel-note">CEM starts from a zero-mean Gaussian on lift and place, and from a diffusion policy's actions on pick <span class="nobr">and place.</span></p>
           <div class="video-grid">
             <figure class="video-card">
               <div class="card-title">Lift</div>
@@ -198,6 +198,7 @@
         </div>
 
         <div class="tab-panel" data-panel="scene">
+          <p class="panel-note">CEM starts from a zero-mean <span class="nobr">Gaussian.</span></p>
           <div class="video-grid">
             <figure class="video-card">
               <div class="card-title">Drawer</div>
@@ -223,7 +224,7 @@
         </div>
 
         <div class="tab-panel" data-panel="highway">
-          <p class="panel-note">The car (green) must reach the target shown in the goal image while staying on the road and avoiding the static <span class="nobr">obstacles (yellow).</span></p>
+          <p class="panel-note">CEM starts from a zero-mean <span class="nobr">Gaussian.</span></p>
           <div class="video-grid">
             <figure class="video-card">
               <div class="panel-labels labels-3pairs"><span class="ours">EgoExoWM</span><span></span><span>Goal</span><span></span><span class="ours">EgoExoWM</span><span></span><span>Goal</span><span></span><span class="ours">EgoExoWM</span><span></span><span>Goal</span></div>
@@ -237,7 +238,7 @@
         </div>
 
         <div class="tab-panel" data-panel="real">
-          <p class="panel-note">Franka Panda; the exterior camera is shown with the wrist camera inset, and both views are used in the observation and the goal. For object lift, EgoExoWM starts from a scripted motion that moves down and then slightly up, independent of the <span class="nobr">object's position.</span></p>
+          <p class="panel-note">CEM starts from a zero-mean Gaussian on grasp, and from an object-independent scripted motion <span class="nobr">on lift.</span></p>
           <div class="video-grid" style="max-width: 980px; margin: 0 auto;">
             <figure class="video-card">
               <div class="card-title">Object grasp</div>
