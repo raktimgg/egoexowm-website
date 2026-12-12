@@ -332,19 +332,23 @@ details.full .table-wrap { margin-top: 12px; }
 /* no single word alone on the last line: the last two words of a block are kept together.
    (No text-wrap: pretty: with justified text Chromium then stretches the last line.) */
 .nobr { white-space: nowrap; }
-/* components explorer (Table 4) */
-.explorer.abl { grid-template-columns: 1fr; gap: 22px; }
+/* components explorer (Table 4): built up from AD-WM */
+.explorer.abl { grid-template-columns: 1fr; gap: 16px; }
 .explorer.abl .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-.explorer.abl .controls .label, .explorer.abl .seg, .explorer.abl .explorer-note { margin: 0; }
-.explorer.abl .explorer-note { margin-left: auto; }
-.explorer.abl .bar-row { grid-template-columns: 350px 1fr 150px; }
-.comps { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
-.comp { font-size: .7rem; font-weight: 600; line-height: 1.5; padding: 0 7px; border-radius: 6px; color: var(--ink); white-space: nowrap; }
+.explorer.abl .controls .label, .explorer.abl .seg { margin: 0; }
+.explorer.abl .config { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.explorer.abl .config .explorer-note { margin: 0 0 0 auto; }
+.comps { display: flex; flex-wrap: wrap; gap: 6px; }
+.comp { font-size: .78rem; font-weight: 600; line-height: 1.6; padding: 1px 9px; border-radius: 7px; color: var(--ink); white-space: nowrap; }
 .comp.yes { background: #e6f4ec; }
 .comp.no { background: #fbe9e7; text-decoration: line-through; text-decoration-color: #c0392b; }
+.explorer.abl .bar-row { grid-template-columns: 150px 1fr 150px; }
+.explorer.abl.is-ours .fill { background: linear-gradient(90deg, var(--exo), #4f8fe0); }
+.explorer.abl.is-base .train-mark { display: none; }
+.bar-row .val .delta.up { color: var(--ego); }
 @media (max-width: 640px) {
   .explorer.abl .bar-row { grid-template-columns: 1fr 120px; }
-  .explorer.abl .bar-row .val .delta { white-space: normal; }
-  .explorer.abl .explorer-note { margin-left: 0; }
   .explorer.abl .bar-row .name { grid-column: 1 / -1; }
+  .explorer.abl .config .explorer-note { margin-left: 0; }
+  .explorer.abl .bar-row .val .delta { white-space: normal; }
 }

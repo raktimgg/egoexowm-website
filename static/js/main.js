@@ -66,43 +66,46 @@ var cio = new IntersectionObserver(function (entries) {
 document.querySelectorAll('[data-count]').forEach(function (el) { cio.observe(el); });
 
 // ---------- components explorer (Table 4: OGBench Cube, means over 5 planning seeds) ----------
+// Built up from AD-WM: each step adds EgoExoWM's components.
 var ABL = {
   tasks: ['Lift', 'Place', 'Pick and place', 'Average'],
   comps: ['Agent state', 'Ego model', 'Agent loss'],
-  rows: [
-    { name: 'EgoExoWM',       ours: true, has: [1, 1, 1], v: [.89, .65, .85, .80] },
-    { name: 'w/o agent loss',             has: [1, 1, 0], v: [.00, .22, .00, .08] },
-    { name: 'w/o agent',                  has: [1, 0, 1], v: [.56, .64, .79, .66] },
-    { name: 'AD-WM',                      has: [0, 0, 0], v: [.35, .64, .62, .54] }
+  steps: [
+    { label: 'AD-WM',                           has: [0, 0, 0], v: [.35, .64, .62, .54] },
+    { label: '+ agent, w/o agent loss',         has: [1, 1, 0], v: [.00, .22, .00, .08] },
+    { label: '+ agent state, w/o ego model',    has: [1, 0, 1], v: [.56, .64, .79, .66] },
+    { label: '+ both = EgoExoWM', ours: true,   has: [1, 1, 1], v: [.89, .65, .85, .80] }
   ]
 };
 var exp = document.querySelector('.explorer.abl');
 if (exp) {
-  var cur = 3, bars = exp.querySelector('.bars'), seg = exp.querySelector('.seg');
-  ABL.rows.forEach(function (r) {
-    var row = document.createElement('div');
-    row.className = 'bar-row' + (r.ours ? ' ours' : '');
-    var chips = ABL.comps.map(function (c, i) {
-      return '<span class="comp ' + (r.has[i] ? 'yes' : 'no') + '">' + (r.has[i] ? '✓' : '✗') + ' ' + c + '</span>';
-    }).join('');
-    row.innerHTML = '<div class="name">' + r.name + '<div class="comps">' + chips + '</div></div>' +
-      '<div class="track"><div class="fill"></div>' + (r.ours ? '' : '<div class="train-mark" title="full EgoExoWM"></div>') + '</div><div class="val"></div>';
+  var cur = 3, base = ABL.steps[0];
+  var seg = exp.querySelector('.seg'), comps = exp.querySelector('.comps'), bars = exp.querySelector('.bars');
+  ABL.tasks.forEach(function (t) {
+    var row = document.createElement('div'); row.className = 'bar-row';
+    row.innerHTML = '<div class="name">' + t + '</div><div class="track"><div class="fill"></div><div class="train-mark" title="AD-WM"></div></div><div class="val"></div>';
     bars.appendChild(row);
   });
   function render() {
     seg.innerHTML = '';
-    ABL.tasks.forEach(function (t, i) {
-      var b = document.createElement('button'); b.textContent = t; if (i === cur) { b.className = 'on'; }
+    ABL.steps.forEach(function (st, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = st.label;
+      if (i === cur) { b.className = 'on'; }
       b.addEventListener('click', function () { cur = i; render(); });
       seg.appendChild(b);
     });
-    var full = ABL.rows[0].v[cur];
+    var st = ABL.steps[cur];
+    comps.innerHTML = ABL.comps.map(function (c, i) {
+      return '<span class="comp ' + (st.has[i] ? 'yes' : 'no') + '">' + (st.has[i] ? '✓' : '✗') + ' ' + c + '</span>';
+    }).join('');
+    exp.classList.toggle('is-ours', !!st.ours);
+    exp.classList.toggle('is-base', cur === 0);
     bars.querySelectorAll('.bar-row').forEach(function (row, k) {
-      var v = ABL.rows[k].v[cur], mark = row.querySelector('.train-mark');
+      var v = st.v[k], b0 = base.v[k];
       row.querySelector('.fill').style.width = (v * 100) + '%';
-      if (mark) { mark.style.left = 'calc(' + (full * 100) + '% - 1px)'; }
-      var dl = Math.round((v - full) * 100), txt = '';
-      if (k > 0) { txt = '<span class="delta' + (dl < 0 ? ' down' : '') + '">' + (dl > 0 ? '+' : (dl < 0 ? '−' : '±')) + Math.abs(dl) + ' pts vs. EgoExoWM</span>'; }
+      row.querySelector('.train-mark').style.left = 'calc(' + (b0 * 100) + '% - 1px)';
+      var dl = Math.round((v - b0) * 100), txt = '';
+      if (cur !== 0) { txt = '<span class="delta' + (dl < 0 ? ' down' : (dl > 0 ? ' up' : '')) + '">' + (dl > 0 ? '+' : (dl < 0 ? '−' : '±')) + Math.abs(dl) + ' pts vs. AD-WM</span>'; }
       row.querySelector('.val').innerHTML = v.toFixed(2) + txt;
     });
   }
